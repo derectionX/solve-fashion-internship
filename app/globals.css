@@ -1,0 +1,161 @@
+@import "tailwindcss";
+@source "./";
+@source "../components";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * SOLVÉ design system.
+ * Deep Cherry #8B0F2F · Cream #F3EDE3 · Espresso #1B1515
+ * Dusty Rose #C98F9B · Silver #B8B8B8
+ * All values are oklch tokens. Never hardcode colors in components.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Brand palette */
+  --color-cherry: var(--cherry);
+  --color-cherry-deep: var(--cherry-deep);
+  --color-cream: var(--cream);
+  --color-espresso: var(--espresso);
+  --color-espresso-soft: var(--espresso-soft);
+  --color-rose: var(--rose);
+  --color-silver: var(--silver);
+
+  --font-display: "Archivo", "Helvetica Neue", sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0rem;
+
+  --cherry: oklch(0.412 0.1547 14.74);
+  --cherry-deep: oklch(0.3492 0.1299 14.64);
+  --cream: oklch(0.948 0.0148 80.71);
+  --espresso: oklch(0.2031 0.0098 17.99);
+  --espresso-soft: oklch(0.2554 0.0155 18.22);
+  --rose: oklch(0.71 0.0719 5.41);
+  --silver: oklch(0.7826 0 89.88);
+
+  --background: var(--cream);
+  --foreground: var(--espresso);
+  --card: oklch(0.9801 0.0074 80.72);
+  --card-foreground: var(--espresso);
+  --popover: var(--card);
+  --popover-foreground: var(--espresso);
+  --primary: var(--cherry);
+  --primary-foreground: var(--cream);
+  --secondary: var(--rose);
+  --secondary-foreground: var(--espresso);
+  --muted: oklch(0.91 0.012 80);
+  --muted-foreground: oklch(0.46 0.012 20);
+  --accent: var(--rose);
+  --accent-foreground: var(--espresso);
+  --destructive: oklch(0.55 0.2 27);
+  --destructive-foreground: var(--cream);
+  --border: oklch(0.2031 0.0098 17.99 / 14%);
+  --input: oklch(0.2031 0.0098 17.99 / 22%);
+  --ring: var(--cherry);
+}
+
+/* Dark editorial bands (espresso surfaces) */
+.band-dark {
+  --background: var(--espresso);
+  --foreground: var(--cream);
+  --card: var(--espresso-soft);
+  --card-foreground: var(--cream);
+  --muted-foreground: oklch(0.72 0.008 60);
+  --border: oklch(0.948 0.0148 80.71 / 16%);
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+.band-cherry {
+  --background: var(--cherry);
+  --foreground: var(--cream);
+  --muted-foreground: oklch(0.86 0.03 10);
+  --border: oklch(0.948 0.0148 80.71 / 26%);
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--cherry);
+    color: var(--cream);
+  }
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+
+@utility rule-hover {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -0.25rem;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  &:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
